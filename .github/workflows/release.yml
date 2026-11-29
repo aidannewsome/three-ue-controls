@@ -1,57 +1,58 @@
-# On a version tag: the package published to npm by trusted publishing, no token stored anywhere, with provenance,
-# and attached to a GitHub release noting the commits since the last.
+# Publishing a release on GitHub stages that version on npm, to be promoted there by hand, then rebuilds the demo site.
 name: Release
 
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
 
 jobs:
-  pack:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: The tag must be the version in package.json
-        run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
-      - run: npm pack
-      - uses: actions/upload-artifact@v4
-        with:
-          name: package
-          path: "*.tgz"
+  check:
+    uses: ./.github/workflows/check.yml
 
   publish:
-    needs: pack
-    runs-on: ubuntu-latest
+    needs: check
+    runs-on: ubuntu-24.04
     environment: npm
     permissions:
-      id-token: write
       contents: read
+      id-token: write # npm's trusted publishing: no token stored
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24  # npm 11.5.1 or later is needed for trusted publishing
+          node-version: 24
           registry-url: https://registry.npmjs.org
-          package-manager-cache: false
-      - run: npm publish
+      - name: The tag must be the version in package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm install --global npm@11 # staged publishing needs npm 11.15 or later
+      - run: npm ci
+      - run: npx tsc -p tsconfig.build.json
+      - run: npm stage publish --tag ${{ github.event.release.prerelease && 'next' || 'latest' }}
 
-  release:
-    needs: [pack, publish]
-    runs-on: ubuntu-latest
+  demo:
+    needs: publish
+    runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vite build demo
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
-          name: package
-          path: dist
-      - name: Notes from the commits since the last release
-        run: |
-          previous=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
-          git log --format='- %s' ${previous:+$previous..}"$GITHUB_REF_NAME" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+          path: demo/dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
