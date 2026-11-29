@@ -43,6 +43,6 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "three": ">=0.170.0"
+    "three": ">=0.175.0"
   }
 }
