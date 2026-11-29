@@ -27,8 +27,8 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/UEControls.d.ts",
-      "default": "./dist/UEControls.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
   "devDependencies": {

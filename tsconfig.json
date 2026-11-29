@@ -9,7 +9,7 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "paths": { "three-ue-controls": ["./src/UEControls.ts"] }
+    "paths": { "three-ue-controls": ["./src/index.ts"] }
   },
   "include": ["src", "test", "demo"]
 }
