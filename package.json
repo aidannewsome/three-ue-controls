@@ -1,6 +1,6 @@
 {
   "name": "three-ue-controls",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Camera controls for three.js that feel and work like Unreal Engine's editor viewport.",
   "keywords": [
     "camera",
