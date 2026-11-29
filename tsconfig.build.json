@@ -1,0 +1,12 @@
+// The package: src as JavaScript with its types, in dist.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "paths": {}
+  },
+  "include": ["src"]
+}

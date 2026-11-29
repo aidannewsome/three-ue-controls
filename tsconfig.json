@@ -1,0 +1,15 @@
+// Checks everything: the controls, the tests and the demo. tsconfig.build.json emits the package.
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": { "three-ue-controls": ["./src/UEControls.ts"] }
+  },
+  "include": ["src", "test", "demo"]
+}

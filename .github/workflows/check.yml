@@ -1,0 +1,43 @@
+# Every push and pull request, and each release first: types, lint, format and tests, against the newest three.js
+# and the oldest the package says it supports.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  newest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json
+      - run: npx oxlint --deny-warnings
+      - run: npx oxfmt --check .
+      - run: npx vitest run
+
+  oldest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: The oldest three.js in peerDependencies
+        run: |
+          oldest=$(node -p "require('./package.json').peerDependencies.three.replace('>=', '')")
+          npm install --no-save "three@$oldest" "@types/three@$oldest"
+      - run: npx tsc -p tsconfig.build.json --noEmit # the package alone: the demo may use newer three
+      - run: npx vitest run

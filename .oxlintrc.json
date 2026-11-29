@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "vitest"],
+  "rules": {
+    "typescript/no-deprecated": "warn"
+  },
+  "options": {
+    "typeAware": true
+  }
+}

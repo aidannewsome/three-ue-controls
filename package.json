@@ -1,41 +1,48 @@
 {
-	"name": "three-ue-controls",
-	"version": "0.1.2",
-	"description": "Camera controls for three.js that feel and work like Unreal Engine's editor viewport.",
-	"keywords": [
-		"three",
-		"three.js",
-		"threejs",
-		"controls",
-		"camera",
-		"fly",
-		"unreal",
-		"editor"
-	],
-	"homepage": "https://aidannewsome.github.io/three-ue-controls/",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/aidannewsome/three-ue-controls.git"
-	},
-	"bugs": "https://github.com/aidannewsome/three-ue-controls/issues",
-	"license": "MIT",
-	"author": "Aidan Newsome",
-	"type": "module",
-	"exports": {
-		".": "./src/UEControls.js"
-	},
-	"files": [
-		"src"
-	],
-	"scripts": {
-		"dev": "vite demo",
-		"build": "vite build demo"
-	},
-	"peerDependencies": {
-		"three": ">=0.170.0"
-	},
-	"devDependencies": {
-		"three": "^0.185.1",
-		"vite": "^8.2.1"
-	}
+  "name": "three-ue-controls",
+  "version": "0.1.2",
+  "description": "Camera controls for three.js that feel and work like Unreal Engine's editor viewport.",
+  "keywords": [
+    "camera",
+    "controls",
+    "editor",
+    "fly",
+    "three",
+    "three.js",
+    "threejs",
+    "unreal"
+  ],
+  "homepage": "https://aidannewsome.github.io/three-ue-controls/",
+  "bugs": "https://github.com/aidannewsome/three-ue-controls/issues",
+  "license": "MIT",
+  "author": "Aidan Newsome",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aidannewsome/three-ue-controls.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/UEControls.d.ts",
+      "default": "./dist/UEControls.js"
+    }
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "happy-dom": "^21.0.4",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "three": "^0.187.0",
+    "typescript": "~7.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  }
 }
